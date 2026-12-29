@@ -292,8 +292,9 @@ ${["github","linkedin"].filter(k=>p[k]).map(k=>`<a class="btn btn-outline btn-sm
           <div style="display:flex;flex-wrap:wrap;gap:6px;">${(pr.teknologi || []).slice(0, 4).map(t => `<span class="badge">${esc(t)}</span>`).join('')}</div>
         </div>
         <div style="display:flex;gap:8px;padding-top:10px;border-top:1px solid var(--border);">
-          <a href="${pr.dokumentasi_url === '/warehouse-scanner.html' ? '/warehouse-scanner.html' : 'portfolio.html#' + encodeURIComponent(pr.id)}" class="btn btn-primary btn-sm">Lihat Proyek</a>
-          ${pr.demo_url ? `<a href="${esc(pr.demo_url)}" class="btn btn-outline btn-sm">Coba Demo</a>` : ''}
+          <a href="${esc(window.ProjectLinks.links(pr).detail)}" class="btn btn-primary btn-sm">Lihat Proyek</a>
+          ${window.ProjectLinks.links(pr).demo ? `<a href="${esc(window.ProjectLinks.links(pr).demo)}" class="btn btn-outline btn-sm">Coba Demo</a>` : ''}
+          ${window.ProjectLinks.links(pr).web ? `<a href="${esc(window.ProjectLinks.links(pr).web)}" class="btn btn-outline btn-sm">${esc(window.ProjectLinks.links(pr).webLabel)}</a>` : ''}
         </div>
       </article>
     `).join('');
